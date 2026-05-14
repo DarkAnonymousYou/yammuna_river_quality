@@ -1,0 +1,170 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body style="background-color:rgb(3, 242, 255);"> 
+      <form action="{{url_for('predict')}}" method="POST">
+        <div style="border: 5px solid red; width: 500px; margin-left: 350px;">
+        <h1 style="text-align: center;"> Enter data to check water quality</h1>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Select Place</label>
+            <select name="place">
+                <option value="1">D/S Village Gharbara/Tilwara, Noida</option>
+                <option value="2">U/S Okhla Barrage, Noida</option>
+                <option value="3">U/s Vrindavan</option>
+                <option value="4">Kesi Ghat Vrindavan</option>
+                <option value="5">D/s Vrindavan (Kesi Ghat)</option>
+                <option value="6">U/s Mathura</option>
+                <option value="7">Shahpur,Mathura</option>
+                <option value="8">Vishram Ghat,Mathura</option>
+                <option value="9">D/s Mathura</option>
+                <option value="10">U/s Kailashghat,Agra</option>
+                <option value="11">U/s Waterworks, Agra</option>
+                <option value="12">D/s Tajmahal, Agra</option>
+                <option value="13">U/s Firozabad</option>
+                <option value="14">D/s Firozabad</option>
+                <option value="15">U/s Etawah</option>
+                <option value="16">D/s Etawah</option>
+                <option value="17">U/s Water Intake, Allahabad</option>
+                <option value="18">D/s Balua Ghat Praygraj</option>
+                <option value="19">D/s Chhachhar nala, Prayagraj</option>
+                <option value="20">D/s Emergency Outfall, Prayagraj</option>
+            </select> 
+        </div> 
+        <br>     
+        <div style="text-align: center;">
+           <label style="font-size: 18px; font-weight: bold;">Ph :</label> 
+            <input type="text" name="ph" style="margin-left: 30px;" required >
+        </div>
+        <br>
+        <div style="text-align: center;">
+           <label style="font-size: 18px; font-weight: bold;">Dissolved oxygen (mg/l):</label>
+            <input type="text" name="do" style="margin-left: 30px;" required >
+        <div>
+            <br>
+        <div style="text-align: center;">
+               <label style="font-size: 18px; font-weight: bold;">Biochemical oxygen demand (mg/l) :</label> 
+                <input type="text" name="bod" style="margin-left: 13px;" required>
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Chemical oxygen demand (mg/l) :</label> 
+            <input type="text" name="cod" style="margin-left: 13px;" required >
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Total Coliform (MPN/100ml) :</label> 
+            <input type="text" name="tc" style="margin-left: 45px;" required>
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Fecal Coliform (MPN/100ml) :</label> 
+            <input type="text" name="fc" style="margin-left: 13px;" required>
+        </div>
+        <br>
+        <span style="text-align: center;">
+            <input type="submit" name="predict" value="Predict">
+        </span>
+        <span style="text-align: center;margin-left: 300px;">
+            <input type="reset">
+        </span>
+        </form>
+        <form action="{{url_for('home')}}">
+            <div style="text-align: center; margin-top: -20px;">
+                <input type="submit" name="home" value="Try Other Sample">
+        <div>
+        </form>
+            <br> 
+        </div>
+        </div>  
+        
+        <h1>{{result}}</h1> 
+    </body>
+</html> -->
+
+<!--  try some differnt -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+</head>
+<body style="background-color:rgb(3, 242, 255);"> 
+    <form id="mainForm" action="{{ url_for('predict') }}" method="post">
+        <div style="border: 5px solid red; width: 500px; margin-left: 350px;">
+        <h1 style="text-align: center;"> Enter data to check water quality</h1>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Select Place</label>
+            <select name="place">
+                <option value="1">D/S Village Gharbara/Tilwara, Noida</option>
+                <option value="2">U/S Okhla Barrage, Noida</option>
+                <option value="3">U/s Vrindavan</option>
+                <option value="4">Kesi Ghat Vrindavan</option>
+                <option value="5">D/s Vrindavan (Kesi Ghat)</option>
+                <option value="6">U/s Mathura</option>
+                <option value="7">Shahpur,Mathura</option>
+                <option value="8">Vishram Ghat,Mathura</option>
+                <option value="9">D/s Mathura</option>
+                <option value="10">U/s Kailashghat,Agra</option>
+                <option value="11">U/s Waterworks, Agra</option>
+                <option value="12">D/s Tajmahal, Agra</option>
+                <option value="13">U/s Firozabad</option>
+                <option value="14">D/s Firozabad</option>
+                <option value="15">U/s Etawah</option>
+                <option value="16">D/s Etawah</option>
+                <option value="17">U/s Water Intake, Allahabad</option>
+                <option value="18">D/s Balua Ghat Praygraj</option>
+                <option value="19">D/s Chhachhar nala, Prayagraj</option>
+                <option value="20">D/s Emergency Outfall, Prayagraj</option>
+            </select> 
+        </div> 
+        <br>     
+        <div style="text-align: center;">
+           <label style="font-size: 18px; font-weight: bold;">Ph :</label> 
+            <input type="text" name="ph" style="margin-left: 30px;" required >
+        </div>
+        <br>
+        <div style="text-align: center;">
+           <label style="font-size: 18px; font-weight: bold;">Dissolved oxygen (mg/l):</label>
+            <input type="text" name="do" style="margin-left: 30px;" required >
+        <div>
+            <br>
+        <div style="text-align: center;">
+               <label style="font-size: 18px; font-weight: bold;">Biochemical oxygen demand (mg/l) :</label> 
+                <input type="text" name="bod" style="margin-left: 13px;" required>
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Chemical oxygen demand (mg/l) :</label> 
+            <input type="text" name="cod" style="margin-left: 13px;" required >
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Total Coliform (MPN/100ml) :</label> 
+            <input type="text" name="tc" style="margin-left: 45px;" required>
+        </div>
+        <br>
+        <div style="text-align: center;">
+            <label style="font-size: 18px; font-weight: bold;">Fecal Coliform (MPN/100ml) :</label> 
+            <input type="text" name="fc" style="margin-left: 13px;" required>
+        </div>
+        <br>
+        <span style="text-align: center;">
+            <input type="submit" name="predict" value="Predict">
+        </span>
+        <span style="text-align: center;margin-left: 300px;">
+            <input type="reset">
+        </span>
+        <span style="text-align: center;margin-left: 300px;"><button type="button" onclick="redirectToHome()">Try Other Sample</button>
+        </form></span>
+        </form>
+        <script>
+            function redirectToHome() {
+                window.location.href = "{{ url_for('home') }}"; // Redirect to home page
+            }
+            </script>
+            <br> 
+        </div>
+        </div>  
+        
+        <h1>{{result}}</h1> 
+    </body>
+</html>
