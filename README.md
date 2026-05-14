@@ -1,57 +1,35 @@
-<div align="center">
-  <h1>🌊 AquaPredict: Yamuna River Water Quality Predictor</h1>
-  <p><strong>A Real-Time, Machine Learning-Powered Web Application for Water Quality Classification</strong></p>
-  
-  ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
-  ![Flask](https://img.shields.io/badge/Flask-Web%20Framework-lightgrey)
-  ![Machine Learning](https://img.shields.io/badge/Model-Random%20Forest-brightgreen)
-  ![Accuracy](https://img.shields.io/badge/Accuracy-99.28%25-success)
-</div>
+# Yamuna River Water Quality Predictor
 
-<br/>
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![Flask](https://img.shields.io/badge/Flask-Web%20Framework-lightgrey)
+![Model](https://img.shields.io/badge/Model-Random%20Forest-brightgreen)
+![Accuracy](https://img.shields.io/badge/Accuracy-99.28%25-success)
 
-## 📖 Overview
-**AquaPredict** is an advanced, fully interactive web application designed to predict and classify the water quality of the Yamuna River. By leveraging complex biological and chemical parameter data—such as pH, Dissolved Oxygen (DO), BOD, COD, and Coliform levels—the system utilizes a highly optimized **Random Forest Classifier** to assign real-time water quality grades. 
+## Overview
+This project provides a machine learning web application to classify the water quality of the Yamuna River. It uses a Random Forest Classifier trained on chemical and biological parameters (pH, DO, BOD, COD, and Coliform levels) to determine the water quality grade. The system includes a web interface for inputting data and dynamically generating an exportable quality report.
 
-The frontend is built with a stunning, professional glassmorphism UI, featuring AJAX-driven asynchronous reporting, reload-free predictions, and a fully exportable PDF Report Card system.
+## Application Screenshots
 
----
+### Home Page
+![Home Page](static/images/front1.png)
 
-## 💻 Interactive UI Showcase
+### Model Details
+![Model Details](static/images/model_details.png)
 
-Our application features a modern, real-time responsive interface designed for both desktop and mobile users. 
+### Parameters
+![Parameters Used](static/images/parameter_use.png)
 
-### 🏠 Home Page
-The primary landing page featuring the fluid animated background and core navigation.
-> ![Home Page](static/images/front1.png)
+### Prediction Input Form
+![Input Form](static/images/form.png)
 
-### 🧠 Model Details Section
-Explaining the complex architecture and underlying algorithms powering the prediction engine.
-> ![Model Details](static/images/model_details.png)
+### Generated Report
+![Prediction Report](static/images/report.png)
 
-### 🔬 Parameter Utilization
-A breakdown of the biological and chemical parameters (pH, DO, BOD, etc.) evaluated by the system.
-> ![Parameters Used](static/images/parameter_use.png)
+## Model Performance
 
-### 📝 Prediction Form
-The interactive, glassmorphism form where users input water testing data for real-time evaluation.
-> ![Input Form](static/images/form.png)
+The application uses a Random Forest model (`yamuna_final.py`), which yielded an overall testing accuracy of **99.28%**. 
 
-### 📄 Official Report Card (Backend Output)
-The dynamically generated, shareable, and PDF-downloadable report card generated seamlessly via AJAX without reloading the page.
-> ![Prediction Report](static/images/report.png)
-
----
-
-## ⚙️ Model Architecture & Performance
-
-The core prediction engine operates on a meticulously trained **Random Forest Classifier** (`yamuna_final.py`), which outperformed traditional Artificial Neural Networks in handling non-linear chemical parameters.
-
-### 🏆 Verified Evaluation Metrics
-
-**Overall Model Accuracy:** `99.28%`
-
-#### Classification Report:
+### Classification Report
 ```text
                precision    recall  f1-score   support
 
@@ -64,80 +42,64 @@ The core prediction engine operates on a meticulously trained **Random Forest Cl
 weighted avg       0.99      0.99      0.99       140
 ```
 
-#### Confusion Matrix:
+### Confusion Matrix
 ```text
  [[ 26   0   0]
  [  0 102   1]
  [  0   0  11]]
 ```
 
-#### Multi-class ROC Curve:
-The ROC curve plotting True Positive Rates against False Positive Rates demonstrates near-perfect classification capabilities across all grades.
-> ![ROC Curve](docs/rf_roc_curve_multiclass.png)
+### ROC Curve
+![ROC Curve](docs/rf_roc_curve_multiclass.png)
 
----
+## Installation
 
-## 🚀 Installation & Usage
-
-Follow these steps to run the AquaPredict web application locally on your machine.
-
-**1. Clone the repository:**
+1. Clone the repository:
 ```bash
 git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
 cd "water quality predict"
 ```
 
-**2. Set up a Virtual Environment (Recommended):**
+2. Create and activate a virtual environment:
 ```bash
 python -m venv venv
+
+# On Windows:
 venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
 ```
 
-**3. Install Dependencies:**
-*(Ensure you have Flask, Pandas, Scikit-Learn, and Matplotlib installed)*
+3. Install the dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Run the Web Application:**
+## Usage
+
+Start the Flask server:
 ```bash
 python app.py
 ```
-**5. Access the Platform:**
-Open your web browser and navigate to: `http://127.0.0.1:5000`
+Access the application by navigating to `http://127.0.0.1:5000` in your browser.
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
-📁 water quality predict/
-│
-├── 📄 app.py                  # Main Flask Web Server
-├── 📄 final_model1.pkl        # Serialized, pre-trained Random Forest model
-├── 📄 requirements.txt        # Python dependency list
-│
-├── 📁 models/                 
-│   └── 📄 yamuna_final.py     # Main ML Training & Evaluation script
-│
-├── 📁 data/                 
-│   └── 📄 yamuna.csv          # Cleaned Yamuna River evaluation dataset
-│
-├── 📁 docs/                 
-│   └── 📄 rf_roc_curve_multiclass.png  # Generated evaluation graphs
-│
-├── 📁 templates/
-│   └── 📄 index.html          # Frontend HTML Structure
-│
-└── 📁 static/
-    ├── 📁 css/
-    │   └── 📄 style.css       # Core styling, glassmorphism, responsive UI
-    ├── 📁 js/
-    │   └── 📄 main.js         # AJAX Fetch API, Slider, and PDF logic
-    └── 📁 images/             # UI Screenshot directory
+.
+├── app.py                  # Flask application entry point
+├── final_model1.pkl        # Serialized Random Forest model
+├── requirements.txt        # Project dependencies
+├── models/                 
+│   └── yamuna_final.py     # Model training script
+├── data/                 
+│   └── yamuna.csv          # Training dataset
+├── docs/                 
+│   └── rf_roc_curve_multiclass.png
+├── templates/
+│   └── index.html          # Web interface
+└── static/
+    ├── css/style.css       # Frontend styling
+    ├── js/main.js          # Client-side logic
+    └── images/             # Screenshot assets
 ```
-
----
-<div align="center">
-  <i>Built with Python, Flask, and Advanced UI CSS.</i>
-</div>
